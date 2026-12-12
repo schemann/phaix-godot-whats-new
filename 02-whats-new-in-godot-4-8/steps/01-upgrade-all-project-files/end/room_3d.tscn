@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://duotucaa6nok5"]
+
+[ext_resource type="Material" uid="uid://b7lochupqwjkk" path="res://crate_material.tres" id="1_llns3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ct5pf"]
+material = ExtResource("1_llns3")
+
+[node name="Room3D" type="Node3D" unique_id=1618026849]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1329218019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=689640358]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+
+[node name="Crate" type="MeshInstance3D" parent="." unique_id=1177277146]
+mesh = SubResource("BoxMesh_ct5pf")

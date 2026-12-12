@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dfd3lwyjnom3m"]
+
+[ext_resource type="Texture2D" uid="uid://c3w4gq3aogn0n" path="res://art/knight_m_idle_anim_f0.png" id="1_kq7rm"]
+[ext_resource type="Script" uid="uid://d1ecnjh6ag5ip" path="res://knight.gd" id="2_1f6xe"]
+
+[node name="Room2D" type="Node2D" unique_id=2106934142]
+
+[node name="Knight" type="Sprite2D" parent="." unique_id=1891116663]
+position = Vector2(640, 360)
+scale = Vector2(8, 8)
+texture = ExtResource("1_kq7rm")
+script = ExtResource("2_1f6xe")

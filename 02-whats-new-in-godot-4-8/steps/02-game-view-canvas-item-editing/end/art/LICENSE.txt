@@ -1,0 +1,9 @@
+The art in this folder comes from 16x16 DungeonTileset II v1.7 by 0x72 (Robert):
+https://0x72.itch.io/dungeontileset-ii
+
+Licence: CC0 1.0 Universal, as stated on that page ("You can use this tileset for
+whatever you like (CC-0)"; asset license field: "Creative Commons Zero v1.0 Universal").
+
+The frames are the pack's own files, unscaled (knight_m_idle_anim, chest_full_open_anim_f0,
+wall_top_mid, wall_mid, floor_1); the scene draws them eight times as large with nearest
+filtering. The torches are plain shapes (the pack has none).

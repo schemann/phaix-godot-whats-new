@@ -1,0 +1,45 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dpye7hl5q3du"]
+
+[ext_resource type="VisualShaderGroup" uid="uid://cvg8qlcuexfkh" path="res://glow_group.tres" id="1_imnxd"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_46cmy"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeGroup" id="VisualShaderNodeGroup_chexe"]
+default_input_values = [0, 0.0, 1, Vector4(0, 0, 0, 0), 2, 0.0, 3, Vector3(0, 0, 0), 4, Vector3(0, 0, 0)]
+group = ExtResource("1_imnxd")
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_w2ep2"]
+constant = Color(0.5, 0.5, 0.54, 1)
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_0jr2t"]
+parameter_name = "glow_color"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_tsfph"]
+parameter_name = "pulse_speed"
+default_value_enabled = true
+default_value = 2.0
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_b6msu"]
+input_name = "normal"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_bnqp3"]
+input_name = "view"
+
+[resource]
+nodes/fragment/0/position = Vector2(1100, 140)
+nodes/fragment/2/node = SubResource("VisualShaderNodeColorConstant_w2ep2")
+nodes/fragment/2/position = Vector2(700, -60)
+nodes/fragment/3/node = SubResource("VisualShaderNodeColorParameter_0jr2t")
+nodes/fragment/3/position = Vector2(-540, 420)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_tsfph")
+nodes/fragment/4/position = Vector2(-540, 640)
+nodes/fragment/6/node = SubResource("VisualShaderNodeInput_b6msu")
+nodes/fragment/6/position = Vector2(-540, 800)
+nodes/fragment/7/node = SubResource("VisualShaderNodeInput_bnqp3")
+nodes/fragment/7/position = Vector2(-540, 900)
+nodes/fragment/10/node = SubResource("VisualShaderNodeInput_46cmy")
+nodes/fragment/10/position = Vector2(-540, 80)
+nodes/fragment/11/node = SubResource("VisualShaderNodeGroup_chexe")
+nodes/fragment/11/position = Vector2(132.1344, 410.7648)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 10, 0, 11, 0, 3, 0, 11, 1, 4, 0, 11, 2, 6, 0, 11, 3, 7, 0, 11, 4, 11, 0, 0, 5)

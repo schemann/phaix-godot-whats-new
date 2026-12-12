@@ -1,0 +1,56 @@
+[gd_resource type="VisualShaderGroup" format=3 uid="uid://cvg8qlcuexfkh"]
+
+[sub_resource type="VisualShaderNodeGroupInput" id="VisualShaderNodeGroupInput_a6ike"]
+
+[sub_resource type="VisualShaderNodeGroupOutput" id="VisualShaderNodeGroupOutput_chmst"]
+default_input_values = [0, Vector3(0, 0, 0)]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_numqj"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_xacrw"]
+function = 0
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_yn6oq"]
+default_input_values = [0, 0.0, 1, 0.35, 2, 0.65]
+
+[sub_resource type="VisualShaderNodeFresnel" id="VisualShaderNodeFresnel_pnar5"]
+default_input_values = [2, false, 3, 2.0]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_sfwmd"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_gcygj"]
+operator = 2
+
+[resource]
+group_name = "Glow"
+input_port_count = 5
+output_port_count = 1
+input_port_0/name = "time"
+input_port_1/name = "color"
+input_port_1/type = 5
+input_port_2/name = "speed"
+input_port_3/name = "normal"
+input_port_3/type = 4
+input_port_4/name = "view"
+input_port_4/type = 4
+output_port_0/name = "glow"
+output_port_0/type = 4
+nodes/0/node = SubResource("VisualShaderNodeGroupInput_a6ike")
+nodes/0/position = Vector2(0, 80)
+nodes/1/node = SubResource("VisualShaderNodeGroupOutput_chmst")
+nodes/1/position = Vector2(1600, 80)
+nodes/2/node = SubResource("VisualShaderNodeFloatOp_numqj")
+nodes/2/position = Vector2(300, 0)
+nodes/3/node = SubResource("VisualShaderNodeFloatFunc_xacrw")
+nodes/3/position = Vector2(540, 0)
+nodes/4/node = SubResource("VisualShaderNodeMultiplyAdd_yn6oq")
+nodes/4/position = Vector2(780, 0)
+nodes/5/node = SubResource("VisualShaderNodeFresnel_pnar5")
+nodes/5/position = Vector2(780, 160)
+nodes/6/node = SubResource("VisualShaderNodeFloatOp_sfwmd")
+nodes/6/position = Vector2(1040, 80)
+nodes/7/node = SubResource("VisualShaderNodeVectorOp_gcygj")
+nodes/7/position = Vector2(1300, 120)
+nodes/connections = PackedInt32Array(2, 0, 3, 0, 3, 0, 4, 0, 4, 0, 6, 0, 5, 0, 6, 1, 6, 0, 7, 1, 0, 0, 2, 0, 0, 1, 7, 0, 0, 2, 2, 1, 0, 3, 5, 0, 0, 4, 5, 1, 7, 0, 1, 0)

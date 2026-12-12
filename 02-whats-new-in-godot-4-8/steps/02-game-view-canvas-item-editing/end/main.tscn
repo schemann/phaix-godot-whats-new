@@ -1,0 +1,95 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://art/wall_top_mid.png" id="1_walltop"]
+[ext_resource type="Texture2D" path="res://art/wall_mid.png" id="2_wallmid"]
+[ext_resource type="Texture2D" path="res://art/floor_1.png" id="3_floor"]
+[ext_resource type="Texture2D" path="res://art/knight_m_idle_anim_f0.png" id="4_k0"]
+[ext_resource type="Texture2D" path="res://art/knight_m_idle_anim_f1.png" id="5_k1"]
+[ext_resource type="Texture2D" path="res://art/knight_m_idle_anim_f2.png" id="6_k2"]
+[ext_resource type="Texture2D" path="res://art/knight_m_idle_anim_f3.png" id="7_k3"]
+[ext_resource type="Texture2D" path="res://art/chest_full_open_anim_f0.png" id="8_chest"]
+[ext_resource type="Script" path="res://flicker.gd" id="9_flicker"]
+
+[sub_resource type="SpriteFrames" id="KnightFrames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_k0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_k1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_k2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[node name="Dungeon" type="Node2D"]
+
+[node name="WallTop" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("1_walltop")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 16)
+scale = Vector2(8, 8)
+
+[node name="WallMid" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(0, 128)
+scale = Vector2(8, 8)
+texture = ExtResource("2_wallmid")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 16)
+
+[node name="Floor" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(0, 256)
+scale = Vector2(8, 8)
+texture = ExtResource("3_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 60)
+
+[node name="Torch1" type="Node2D" parent="."]
+position = Vector2(300, 190)
+
+[node name="Stick" type="Polygon2D" parent="Torch1"]
+color = Color(0.36, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-8, 0, 8, 0, 6, 60, -6, 60)
+
+[node name="Flame" type="Polygon2D" parent="Torch1"]
+color = Color(1, 0.62, 0.12, 1)
+polygon = PackedVector2Array(-16, 0, -12, -26, 0, -62, 12, -26, 16, 0, 0, 12)
+script = ExtResource("9_flicker")
+
+[node name="Torch2" type="Node2D" parent="."]
+position = Vector2(980, 190)
+
+[node name="Stick" type="Polygon2D" parent="Torch2"]
+color = Color(0.36, 0.22, 0.12, 1)
+polygon = PackedVector2Array(-8, 0, 8, 0, 6, 60, -6, 60)
+
+[node name="Flame" type="Polygon2D" parent="Torch2"]
+color = Color(1, 0.62, 0.12, 1)
+polygon = PackedVector2Array(-16, 0, -12, -26, 0, -62, 12, -26, 16, 0, 0, 12)
+script = ExtResource("9_flicker")
+
+[node name="Chest" type="Sprite2D" parent="."]
+position = Vector2(930, 528)
+scale = Vector2(8, 8)
+texture = ExtResource("8_chest")
+
+[node name="Knight" type="AnimatedSprite2D" parent="."]
+position = Vector2(540, 480)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("KnightFrames")
+animation = &"idle"
+autoplay = "idle"
